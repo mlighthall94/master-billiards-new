@@ -4,23 +4,20 @@ import type { PerimeterMedia } from "@/lib/perimeter-content"
 
 export function PerimeterMediaGallery({ items }: { items: PerimeterMedia[] }) {
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6">
       {items.map((item, index) => {
-        const featured = index === 0 && items.length >= 3
+        const featured = index === 0
         return (
-          <li
-            key={item.src}
-            className={cn("flex flex-col gap-2", featured && "sm:col-span-2 lg:col-span-2 lg:row-span-2")}
-          >
+          <li key={item.src} className={cn("flex flex-col gap-2", featured && "sm:col-span-2")}>
             <div
               className={cn(
                 "relative w-full overflow-hidden rounded-xl border border-border bg-secondary",
-                featured ? "aspect-[4/3] lg:aspect-auto lg:min-h-0 lg:flex-1" : "aspect-[4/3]",
+                featured ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[4/5]",
               )}
             >
               {item.type === "video" ? (
                 <video
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full bg-black object-contain"
                   controls
                   playsInline
                   preload="metadata"
@@ -35,7 +32,7 @@ export function PerimeterMediaGallery({ items }: { items: PerimeterMedia[] }) {
                   alt={item.alt}
                   fill
                   className="object-cover"
-                  sizes={featured ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}
+                  sizes={featured ? "(min-width: 1152px) 1088px, 100vw" : "(min-width: 1152px) 532px, (min-width: 640px) 50vw, 100vw"}
                 />
               )}
             </div>
