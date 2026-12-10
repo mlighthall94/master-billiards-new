@@ -89,6 +89,8 @@ export interface PerimeterMedia {
   src: string
   alt: string
   caption: string
+  /** "wide" spans the full gallery width (landscape); "tall" sits two-up (portrait). Defaults to "tall". */
+  layout?: "wide" | "tall"
   /** Optional still frame shown before a video plays. */
   poster?: string
 }
@@ -103,6 +105,7 @@ export const perimeterMedia: PerimeterMedia[] = [
     src: "/images/hero-2.jpg",
     alt: "Two pool tables in a dim game room lit by two glowing rectangular Perimeter LED lights",
     caption: "Two-table game room, lit and ready for match night",
+    layout: "wide",
   },
   {
     type: "image",
@@ -115,6 +118,13 @@ export const perimeterMedia: PerimeterMedia[] = [
     src: "/images/perimeter/game-room-install.png",
     alt: "Player lining up a shot on a light-blue pool table beneath rectangular Perimeter LED lights",
     caption: "Even, glare-free light from rail to rail",
+  },
+  {
+    type: "image",
+    src: "/images/perimeter/basement-oak-install.webp",
+    alt: "Oak pool table with royal blue cloth in a basement game room beneath a rectangular black-framed Perimeter LED light",
+    caption: "Oak table, royal blue cloth, and a perfectly even glow",
+    layout: "wide",
   },
 ]
 
