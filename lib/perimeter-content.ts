@@ -106,15 +106,15 @@ export const perimeterMedia: PerimeterMedia[] = [
   },
   {
     type: "image",
-    src: "/images/gallery/gallery-32.png",
-    alt: "Finished game room with two blue-cloth pool tables under rectangular Perimeter LED lights",
-    caption: "Even light across both tables",
+    src: "/images/perimeter/basement-install.png",
+    alt: "Basement game room with a blue-cloth pool table under a rectangular black-framed Perimeter LED light",
+    caption: "Basement game room, light hung level over the table",
   },
   {
     type: "image",
-    src: "/images/gallery/gallery-1.png",
-    alt: "Master Billiards team standing at a pool table beneath a freshly hung Perimeter LED light",
-    caption: "Install day: light hung, level, and done",
+    src: "/images/perimeter/game-room-install.png",
+    alt: "Player lining up a shot on a light-blue pool table beneath rectangular Perimeter LED lights",
+    caption: "Even, glare-free light from rail to rail",
   },
 ]
 
