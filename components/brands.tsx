@@ -46,7 +46,7 @@ export function Brands() {
                 alt={brand.name}
                 width={200}
                 height={80}
-                className={brand.invert ? "brightness-0 invert" : ""}
+                className={`${brand.invert ? "brightness-0 invert" : "h-auto w-48"}`}
               />
             </div>
           ))}
@@ -62,7 +62,7 @@ export function Brands() {
             alt={brand.name}
             width={160}
             height={64}
-            className={`opacity-70 hover:opacity-100 transition-opacity ${brand.invert ? "brightness-0 invert" : ""}`}
+            className={`opacity-70 hover:opacity-100 transition-opacity ${brand.invert ? "brightness-0 invert" : "h-auto w-36"}`}
           />
         ))}
       </div>
