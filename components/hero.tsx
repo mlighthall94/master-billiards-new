@@ -71,18 +71,21 @@ export function Hero() {
               />
               {slide.badge && (
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-4 pb-4 pt-10 lg:px-8 lg:pb-8 lg:pt-16">
-                  <div className="flex items-center gap-3 lg:gap-4">
+                  <Link href="/perimeter-lights" className="flex items-center gap-3 lg:gap-5">
                     <Image
                       src={slide.badge.logo || "/placeholder.svg"}
                       alt="Perimeter Lights logo"
-                      width={56}
-                      height={56}
-                      className="h-10 w-10 shrink-0 object-contain lg:h-14 lg:w-14"
+                      width={160}
+                      height={48}
+                      className="h-auto w-20 shrink-0 lg:w-32"
                     />
-                    <p className="text-sm font-semibold text-white leading-snug lg:text-lg">
+                    <span className="text-sm font-semibold text-white leading-snug lg:text-lg">
                       {slide.badge.text}
-                    </p>
-                  </div>
+                      <span className="mt-0.5 block text-xs font-medium text-white/80 underline underline-offset-4 lg:text-sm">
+                        Learn more
+                      </span>
+                    </span>
+                  </Link>
                 </div>
               )}
             </div>
