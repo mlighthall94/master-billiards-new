@@ -12,6 +12,7 @@ import {
   Images,
   Star,
   Hammer,
+  Lightbulb,
   Info,
   Mail,
 } from "lucide-react"
@@ -37,6 +38,7 @@ const moreLinks = [
   { href: "/gallery", label: "Gallery", icon: Images },
   { href: "/reviews", label: "Reviews", icon: Star },
   { href: "/our-work", label: "Our Work", icon: Hammer },
+  { href: "/perimeter-lights", label: "Perimeter Lights", icon: Lightbulb },
   { href: "/about", label: "About Us", icon: Info },
   { href: "/contact", label: "Contact", icon: Mail },
 ]

@@ -7,6 +7,7 @@ const footerLinks = [
   { href: "/gallery", label: "Gallery" },
   { href: "/reviews", label: "Reviews" },
   { href: "/our-work", label: "Our Work" },
+  { href: "/perimeter-lights", label: "Perimeter Lights" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ]

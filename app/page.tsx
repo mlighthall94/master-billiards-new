@@ -4,6 +4,7 @@ import { Hero } from "@/components/hero"
 import { ComparisonSlider } from "@/components/comparison-slider"
 import { Services } from "@/components/services"
 import { Brands } from "@/components/brands"
+import { PerimeterPromo } from "@/components/perimeter-promo"
 import { Testimonials } from "@/components/testimonials"
 import { FAQ } from "@/components/faq"
 import { ServiceArea } from "@/components/service-area"
@@ -21,6 +22,7 @@ export default function Page() {
         <Hero />
         <ComparisonSlider />
         <Services />
+        <PerimeterPromo />
         <Brands />
         <Testimonials />
         <FAQ />
