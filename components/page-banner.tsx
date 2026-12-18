@@ -20,6 +20,8 @@ interface PageBannerProps {
    * Defaults to a single "Home" crumb.
    */
   breadcrumbs?: Crumb[]
+  /** Shorter label for the current page in the breadcrumb when the title is long. */
+  crumbLabel?: string
 }
 
 export function PageBanner({
@@ -27,8 +29,9 @@ export function PageBanner({
   subtitle,
   cta,
   breadcrumbs = [{ label: "Home", href: "/" }],
+  crumbLabel,
 }: PageBannerProps) {
-  const trail: Crumb[] = [...breadcrumbs, { label: title }]
+  const trail: Crumb[] = [...breadcrumbs, { label: crumbLabel ?? title }]
 
   return (
     <section className="w-full bg-primary text-primary-foreground px-4 py-8 lg:py-16">

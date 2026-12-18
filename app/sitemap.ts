@@ -1,10 +1,15 @@
 import type { MetadataRoute } from "next"
 import { projects } from "@/lib/projects"
+import { services } from "@/lib/services-content"
 
 const SITE_URL = "https://www.masterbilliards.co"
 
+// Google only trusts lastmod when it reflects real content changes, so this is a
+// fixed date to bump when page content changes rather than "now" on every build.
+const LAST_UPDATED = new Date("2026-12-18")
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
+  const now = LAST_UPDATED
 
   // Core marketing/navigation pages. These are the strongest sitelink
   // candidates, so they carry the highest priorities.
@@ -31,6 +36,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.priority,
   }))
 
+  // One page per service so each can rank for its own search terms.
+  const serviceEntries: MetadataRoute.Sitemap = services.map((service) => ({
+    url: `${SITE_URL}/services/${service.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }))
+
   // Individual completed-project pages, generated straight from the data
   // source so the sitemap stays in sync automatically as projects are added
   // or removed.
@@ -41,8 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  // NOTE: The /lp/[service] ad landing pages are intentionally excluded.
-  // They are marked noindex/nofollow and exist only for paid traffic, so
-  // they should never appear in the sitemap or compete organically.
-  return [...coreEntries, ...projectEntries]
+  // NOTE: The paid-traffic landing pages (/lp/*, /pool-table-moving,
+  // /pool-table-recovering) are intentionally excluded. They are marked
+  // noindex/nofollow so they never compete with the organic service pages.
+  return [...coreEntries, ...serviceEntries, ...projectEntries]
 }

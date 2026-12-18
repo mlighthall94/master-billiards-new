@@ -16,7 +16,7 @@ const SITE_DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Master Billiards LLC | Pool Table Moving, Recovery & Repair in NH & MA',
+    default: 'Pool Table Moving & Recovery in NH & MA | Master Billiards',
     template: '%s | Master Billiards LLC',
   },
   description: SITE_DESCRIPTION,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     email: true,
   },
   openGraph: {
-    title: 'Master Billiards LLC | Pool Table Moving, Recovery & Repair in NH & MA',
+    title: 'Pool Table Moving & Recovery in NH & MA | Master Billiards',
     description: SITE_DESCRIPTION,
     siteName: 'Master Billiards LLC',
     url: SITE_URL,
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Master Billiards LLC | Pool Table Moving, Recovery & Repair in NH & MA',
+    title: 'Pool Table Moving & Recovery in NH & MA | Master Billiards',
     description: SITE_DESCRIPTION,
     images: ['/images/hero-recover.png'],
   },
@@ -125,6 +125,9 @@ export default function RootLayout({
     ],
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'New England' },
+      { '@type': 'State', name: 'New Hampshire' },
+      { '@type': 'State', name: 'Massachusetts' },
+      { '@type': 'State', name: 'Maine' },
       { '@type': 'AdministrativeArea', name: 'Rockingham County, NH' },
       { '@type': 'AdministrativeArea', name: 'Strafford County, NH' },
       { '@type': 'AdministrativeArea', name: 'Essex County, MA' },

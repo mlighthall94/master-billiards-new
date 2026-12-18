@@ -11,7 +11,7 @@ import { projects } from "@/lib/projects"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Work",
+  title: "Our Work: Pool Table Projects in New England",
   description:
     "Explore pool rooms and billiards halls across New Hampshire and Massachusetts that Master Billiards has installed, recovered, and maintained.",
   path: "/our-work",

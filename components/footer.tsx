@@ -1,6 +1,7 @@
 import { Logo } from "@/components/logo"
 import { Instagram, Youtube, Phone, MapPin } from "lucide-react"
 import Link from "next/link"
+import { services } from "@/lib/services-content"
 
 const footerLinks = [
   { href: "/services", label: "Services" },
@@ -102,7 +103,22 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-12 pt-6 border-t border-primary-foreground/15">
+          <nav aria-label="Services" className="mt-12 pt-6 border-t border-primary-foreground/15">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+                  >
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-6 pt-6 border-t border-primary-foreground/15">
             <p className="text-xs text-primary-foreground/50">
               &copy; {new Date().getFullYear()} Master Billiards, LLC. | Serving all of New England
             </p>
@@ -148,6 +164,21 @@ export function Footer() {
             <Youtube className="h-5 w-5" />
           </a>
         </div>
+
+        <nav aria-label="Services">
+          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="inline-block py-1.5 text-xs text-primary-foreground/60 hover:text-primary-foreground"
+                >
+                  {service.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <p className="text-xs text-primary-foreground/50">
             &copy; {new Date().getFullYear()} Master Billiards, LLC. | Plaistow, NH
