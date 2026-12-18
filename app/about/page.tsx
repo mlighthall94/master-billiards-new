@@ -9,7 +9,7 @@ import { ShieldCheck, Clock, Award, Heart } from "lucide-react"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
+  title: "About Master Billiards in Plaistow, NH",
   description:
     "Master Billiards is a family-run pool table service company serving NH and MA with craftsmanship, care, and decades of combined experience.",
   path: "/about",

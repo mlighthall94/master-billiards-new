@@ -8,7 +8,7 @@ import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Gallery",
+  title: "Pool Table Photo Gallery",
   description:
     "See our work — pool table moves, re-felting, repairs, and finished game rooms across NH and MA.",
   path: "/gallery",

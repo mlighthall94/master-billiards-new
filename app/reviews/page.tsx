@@ -9,7 +9,7 @@ import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Reviews",
+  title: "Pool Table Service Reviews",
   description:
     "Read what our customers across NH and MA say about Master Billiards' pool table moving, recovery, and repair services.",
   path: "/reviews",

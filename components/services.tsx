@@ -1,16 +1,20 @@
+import Link from "next/link"
 import { Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const services = [
   {
+    slug: "pool-table-moving",
     title: "Pool Table Moving",
     description: "Disassembly, transport & precision setup",
   },
   {
+    slug: "pool-table-recovery",
     title: "Re-felting",
     description: "Premium cloth in any color",
   },
   {
+    slug: "pool-table-repair",
     title: "Repairs",
     description: "Rails, pockets & leveling",
   },
@@ -26,8 +30,9 @@ export function Services() {
         
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-3 lg:gap-6">
           {services.map((service) => (
-            <div
+            <Link
               key={service.title}
+              href={`/services/${service.slug}`}
               className="flex items-center justify-between py-3 border-b border-border lg:block lg:border lg:rounded-xl lg:p-8 lg:bg-card lg:text-center lg:transition-shadow lg:hover:shadow-md"
             >
               <div>
@@ -36,9 +41,15 @@ export function Services() {
                   {service.description}
                 </p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
+
+        <p className="mt-4 text-sm lg:mt-8 lg:text-center">
+          <Link href="/services" className="font-semibold text-foreground underline underline-offset-4">
+            See all services
+          </Link>
+        </p>
 
         <div className="mt-6 flex flex-col gap-3 lg:mt-12 lg:flex-row lg:justify-center lg:items-center">
           <Button asChild size="lg" className="w-full py-6 text-base font-semibold lg:w-auto lg:px-12">

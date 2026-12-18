@@ -6,48 +6,55 @@ import { CtaBanner } from "@/components/cta-banner"
 import { ComparisonSlider } from "@/components/comparison-slider"
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld"
 import { pageMetadata } from "@/lib/seo"
+import Link from "next/link"
 import { Truck, Scissors, Wrench, Ruler, Sparkles, PackageCheck } from "lucide-react"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services",
+  title: "Pool Table Services in NH & MA",
   description:
-    "Professional pool table moving, recovery, re-felting, repairs, leveling, and assembly serving NH and MA.",
+    "Pool table moving, recovery and re-felting, repairs, leveling, assembly, and maintenance across New Hampshire and Massachusetts. Fully insured. Free quotes.",
   path: "/services",
 })
 
 const services = [
   {
     icon: Truck,
+    slug: "pool-table-moving",
     title: "Pool Table Moving",
     description:
       "Full disassembly, careful transport, and precision reassembly. Whether you're moving across town or across the region, we handle your table with care.",
   },
   {
     icon: Scissors,
+    slug: "pool-table-recovery",
     title: "Re-felting & Recovery",
     description:
       "Premium Simonis and championship-grade cloth in dozens of colors. Tournament-quality installation for a true, fast playing surface.",
   },
   {
     icon: Wrench,
+    slug: "pool-table-repair",
     title: "Repairs & Restoration",
     description:
       "Rail replacement, pocket repair, cushion replacement, and frame restoration to bring older tables back to life.",
   },
   {
     icon: Ruler,
+    slug: "pool-table-leveling",
     title: "Leveling & Setup",
     description:
       "Precision slate leveling for a perfectly flat, accurate playing surface. We don't leave until it plays right.",
   },
   {
     icon: PackageCheck,
+    slug: "pool-table-assembly",
     title: "Assembly & Installation",
     description:
       "New table delivery and assembly. We assemble, level, and felt your new table so it's ready to play.",
   },
   {
     icon: Sparkles,
+    slug: "pool-table-maintenance",
     title: "Maintenance & Cleaning",
     description:
       "Cloth brushing, rail cleaning, and tune-ups to keep your table looking and playing like new for years.",
@@ -64,9 +71,11 @@ export default function ServicesPage() {
       description: service.description,
       serviceType: service.title,
       provider: { "@id": `${SITE_URL}/#business` },
+      url: `${SITE_URL}/services/${service.slug}`,
       areaServed: [
         { "@type": "State", name: "New Hampshire" },
         { "@type": "State", name: "Massachusetts" },
+        { "@type": "State", name: "Maine" },
       ],
     })),
   }
@@ -97,10 +106,20 @@ export default function ServicesPage() {
                     </div>
                   </div>
                   <div>
-                    <h2 className="text-base font-semibold text-foreground lg:text-xl">{service.title}</h2>
+                    <h2 className="text-base font-semibold text-foreground lg:text-xl">
+                      <Link href={`/services/${service.slug}`} className="hover:underline underline-offset-4">
+                        {service.title}
+                      </Link>
+                    </h2>
                     <p className="text-sm text-muted-foreground mt-1 leading-relaxed lg:text-base lg:mt-3">
                       {service.description}
                     </p>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="mt-2 inline-block text-sm font-semibold text-foreground underline-offset-4 hover:underline"
+                    >
+                      Learn more<span className="sr-only"> about {service.title}</span>
+                    </Link>
                   </div>
                 </div>
               )

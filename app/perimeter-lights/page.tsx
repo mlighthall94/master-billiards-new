@@ -23,7 +23,8 @@ const DESCRIPTION =
   "Master Billiards is an official Perimeter Lights dealer and installer. Dimmable LED billiard lights for 7ft, 8ft, and 9ft tables, professionally installed across NH, MA, and New England."
 
 export const metadata: Metadata = {
-  title: TITLE,
+  // Absolute so the site template does not push the title past what Google displays.
+  title: { absolute: "Perimeter Lights Pool Table Lighting | Master Billiards" },
   description: DESCRIPTION,
   alternates: { canonical: "/perimeter-lights" },
   openGraph: {
