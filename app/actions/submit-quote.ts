@@ -50,6 +50,15 @@ const serviceLabels: Record<string, string> = {
   "full-restoration": "Full Restoration",
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
 function pretty(value: string) {
   if (!value) return ""
   return value
@@ -216,7 +225,7 @@ export async function submitQuote(data: QuoteSubmission): Promise<SubmitResult> 
                 ([label, value]) => `
               <tr>
                 <td style="padding: 8px 12px; border-bottom: 1px solid #eee; font-weight: bold; color: #555; width: 40%;">${label}</td>
-                <td style="padding: 8px 12px; border-bottom: 1px solid #eee; color: #111;">${value}</td>
+                <td style="padding: 8px 12px; border-bottom: 1px solid #eee; color: #111; white-space: pre-wrap;">${escapeHtml(value)}</td>
               </tr>`,
               )
               .join("")}
