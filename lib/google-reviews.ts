@@ -84,7 +84,7 @@ interface PlacesApiResponse {
  * Resolved via the Places Text Search API. Hardcoded because it's a stable,
  * non-secret identifier for the business.
  */
-const PLACE_ID = "ChIJD3P6SXz-4okRo2lMZIwn3SQ"
+const PLACE_ID = "ChIJTRGw-i394okRJ4tQmWUqtWs"
 
 /**
  * Fetches live Google reviews via the Places API (New).
